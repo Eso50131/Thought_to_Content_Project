@@ -1,0 +1,22 @@
+{
+  "task_id": "task_YYYYMMDD_HHMMSS",
+  "state": "INIT",
+  "approved_topic_id": null,
+  "approved_content_brief": false,
+  "approved_storyboard": false,
+  "approved_final_package": false,
+  "source_artifact_ids": [],
+  "external_source_urls": [],
+  "outputs": {
+    "shortlist": "topic_shortlist.md",
+    "brief": "content_brief.md",
+    "storyboard": "storyboard.md",
+    "copy": "copy.md",
+    "deck": "deck.json",
+    "render_report": "render_report.json",
+    "audit": "audit_report.md",
+    "package": "content_package.md"
+  },
+  "blockers": [],
+  "updated_at": null
+}

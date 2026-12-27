@@ -1,0 +1,55 @@
+name: Publish component packages
+on:
+  push:
+    branches: [main]
+    paths: ['.github/release-tag']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm --prefix bridge ci --ignore-scripts
+      - run: npm --prefix bridge run verify
+      - run: npm --prefix capture run check && npm --prefix capture test
+      - run: python3 workflows/scripts/validate_package.py
+      - run: python3 -m unittest discover -s workflows/tests
+      - run: python3 tools/package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: release/
+          retention-days: 1
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: release/
+      - name: Publish versioned assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(cat .github/release-tag)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          (cd release && sha256sum --check SHA256SUMS.txt)
+          gh release create "$tag" release/*.zip release/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "Thought to Content $tag" \
+            --notes "按需下载 Bridge、Edge 扩展和 Codex Skills。安装与升级步骤见 [使用指南](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/docs/start.md)。"

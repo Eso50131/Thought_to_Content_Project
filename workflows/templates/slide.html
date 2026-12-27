@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thought-to-Content Slide Renderer</title>
+<style>
+:root {
+  --paper: #f4f1e9;
+  --ink: #222522;
+  --muted: #666b65;
+  --accent: #bd573b;
+  --accent-soft: #ead7cb;
+  --teal: #527a78;
+  --line: #d8d2c8;
+  --white: #fffdf8;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #e8e5de; }
+body { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; color: var(--ink); }
+#stage { width: 1080px; height: 1440px; margin: 0; }
+#slide {
+  width: 1080px; height: 1440px; overflow: hidden;
+  background: var(--paper); position: relative;
+}
+.page-frame {
+  position: relative; z-index: 2; height: 100%;
+  padding: 76px 84px 70px;
+  display: flex; flex-direction: column;
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 44px; border-bottom: 2px solid var(--line); padding-bottom: 20px;
+}
+.brand { font-size: 30px; letter-spacing: 2px; font-weight: 700; color: var(--muted); }
+.counter { font-size: 30px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.content {
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+  justify-content: center; gap: 36px; padding: 60px 0 46px;
+}
+.eyebrow { color: var(--accent); font-size: 36px; font-weight: 700; letter-spacing: 3px; }
+h1 {
+  font-size: 84px; line-height: 1.18; letter-spacing: -1px;
+  margin: 0; font-weight: 850; max-width: 900px; overflow-wrap: anywhere;
+}
+.subtitle { font-size: 40px; line-height: 1.42; color: var(--muted); max-width: 860px; }
+.body-copy { font-size: 44px; line-height: 1.48; max-width: 880px; white-space: pre-line; }
+.callout {
+  border-left: 10px solid var(--accent); background: var(--white);
+  padding: 30px 34px; font-size: 40px; line-height: 1.42; font-weight: 650;
+}
+.footer {
+  border-top: 2px solid var(--line); padding-top: 20px;
+  display: flex; justify-content: space-between; gap: 20px;
+  font-size: 30px; color: var(--muted);
+}
+.cover .content { justify-content: space-between; padding-top: 100px; }
+.cover h1 { font-size: 96px; max-width: 850px; }
+.cover .subtitle { font-size: 42px; max-width: 780px; }
+.cover-mark {
+  width: 250px; height: 250px; align-self: flex-end; position: relative;
+  margin: 8px 24px 0 0;
+}
+.cover-mark:before, .cover-mark:after {
+  content: ""; position: absolute; border-radius: 50%; border: 12px solid var(--accent);
+}
+.cover-mark:before { width: 190px; height: 190px; right: 0; top: 0; }
+.cover-mark:after { width: 100px; height: 100px; left: 0; bottom: 0; border-color: var(--teal); }
+.scene .content { justify-content: flex-start; }
+.scene .body-copy { margin-top: 12px; }
+.concept .content { justify-content: flex-start; }
+.nodes {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+  margin-top: 22px;
+}
+.node {
+  background: var(--white); border: 2px solid var(--line); border-radius: 24px;
+  min-height: 250px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: center; gap: 18px;
+}
+.node-label { font-size: 42px; line-height: 1.2; font-weight: 800; }
+.node-detail { font-size: 36px; line-height: 1.4; color: var(--muted); }
+.relation {
+  text-align: center; color: var(--accent); font-size: 36px; font-weight: 700;
+  padding: 18px 0 0;
+}
+.compare .content { justify-content: flex-start; }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.compare-card { border-radius: 24px; padding: 30px 28px; min-height: 390px; background: var(--white); border: 2px solid var(--line); }
+.compare-card h2 { font-size: 44px; line-height: 1.2; margin: 0 0 22px; }
+.compare-card p { font-size: 36px; line-height: 1.45; margin: 0; white-space: pre-line; }
+.compare-card ul { margin: 20px 0 0; padding-left: 32px; }
+.compare-card li { font-size: 36px; line-height: 1.42; margin: 10px 0; }
+.compare-card.left { background: #eee9df; }
+.compare-card.right { background: #e5eeea; border-color: #b9cbc5; }
+.takeaway { font-size: 40px; line-height: 1.42; font-weight: 700; color: var(--accent); }
+.process .content { justify-content: flex-start; }
+.process-list { display: flex; flex-direction: column; gap: 22px; }
+.process-item { display: grid; grid-template-columns: 66px 1fr; gap: 22px; align-items: start; }
+.process-number {
+  width: 60px; height: 60px; border-radius: 50%; background: var(--accent);
+  color: white; display: flex; justify-content: center; align-items: center;
+  font-size: 34px; font-weight: 800;
+}
+.process-text { font-size: 40px; line-height: 1.42; }
+.quote .content { justify-content: center; }
+.quote-mark { font-size: 150px; line-height: .65; color: var(--accent); font-family: Georgia, serif; }
+.quote-text { font-size: 58px; line-height: 1.38; font-weight: 760; max-width: 870px; }
+.quote-attribution { font-size: 36px; color: var(--muted); }
+.summary .content { justify-content: flex-start; }
+.summary-takeaway {
+  background: var(--ink); color: var(--paper); padding: 42px 40px; border-radius: 28px;
+  font-size: 52px; line-height: 1.35; font-weight: 800;
+}
+.summary-list { display: flex; flex-direction: column; gap: 18px; }
+.summary-item { display: grid; grid-template-columns: 46px 1fr; gap: 18px; font-size: 38px; line-height: 1.42; }
+.summary-dot { color: var(--accent); font-size: 48px; line-height: 1; }
+.closing-question { font-size: 38px; line-height: 1.42; border-top: 2px solid var(--line); padding-top: 26px; }
+.decoration {
+  position: absolute; right: -110px; top: 330px; width: 320px; height: 320px;
+  border: 3px solid rgba(82,122,120,.16); border-radius: 50%; z-index: 0;
+}
+.decoration:after {
+  content: ""; position: absolute; inset: 48px; border: 3px solid rgba(189,87,59,.18); border-radius: 50%;
+}
+@media print { html, body { background: white; } }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+(function () {
+  const stage = document.getElementById("stage");
+  const make = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  };
+  const addText = (parent, tag, cls, text) => {
+    const n = make(tag, cls, text); parent.appendChild(n); return n;
+  };
+  const addList = (parent, items, cls) => {
+    const wrap = make("div", cls);
+    (items || []).forEach((item, i) => {
+      if (typeof item === "string") {
+        const row = make("div", "summary-item");
+        row.appendChild(make("span", "summary-dot", "•"));
+        row.appendChild(make("span", "", item));
+        wrap.appendChild(row);
+      } else {
+        const row = make("div", "summary-item");
+        row.appendChild(make("span", "summary-dot", item.marker || "•"));
+        row.appendChild(make("span", "", item.text || ""));
+        wrap.appendChild(row);
+      }
+    });
+    parent.appendChild(wrap);
+  };
+  window.renderSlide = function (slide, index, total, brand) {
+    stage.replaceChildren();
+    const root = make("main", "slide " + (slide.type || "scene"));
+    root.id = "slide";
+    const deco = make("div", "decoration"); root.appendChild(deco);
+    const frame = make("div", "page-frame");
+    const top = make("header", "topbar");
+    top.appendChild(make("div", "brand", brand || "THOUGHT NOTES"));
+    top.appendChild(make("div", "counter", String(index + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0")));
+    frame.appendChild(top);
+    const content = make("section", "content");
+    if (slide.eyebrow) addText(content, "div", "eyebrow", slide.eyebrow);
+    if (slide.type === "cover") {
+      addText(content, "h1", "", slide.title);
+      if (slide.subtitle) addText(content, "div", "subtitle", slide.subtitle);
+      if (slide.callout) addText(content, "div", "callout", slide.callout);
+      content.appendChild(make("div", "cover-mark"));
+    } else if (slide.type === "scene") {
+      addText(content, "h1", "", slide.title);
+      if (slide.body) addText(content, "div", "body-copy", slide.body);
+      if (slide.callout) addText(content, "div", "callout", slide.callout);
+      if (slide.items?.length) addList(content, slide.items, "summary-list");
+    } else if (slide.type === "concept") {
+      addText(content, "h1", "", slide.title);
+      if (slide.body) addText(content, "div", "body-copy", slide.body);
+      if (slide.diagram_data_url) {
+        const diagram = make("img", "diagram-svg");
+        diagram.src = slide.diagram_data_url;
+        diagram.alt = slide.diagram_alt || "概念关系示意图";
+        diagram.style.width = "100%";
+        diagram.style.height = "auto";
+        diagram.style.maxHeight = "420px";
+        diagram.style.objectFit = "contain";
+        content.appendChild(diagram);
+      } else {
+        const nodes = make("div", "nodes");
+        (slide.nodes || []).slice(0,3).forEach(n => {
+          const card = make("div", "node");
+          addText(card, "div", "node-label", n.label);
+          addText(card, "div", "node-detail", n.detail);
+          nodes.appendChild(card);
+        });
+        content.appendChild(nodes);
+      }
+      if (slide.relation_label) addText(content, "div", "relation", slide.relation_label);
+    } else if (slide.type === "compare") {
+      addText(content, "h1", "", slide.title);
+      const grid = make("div", "compare-grid");
+      ["left","right"].forEach(side => {
+        const data = slide[side] || {};
+        const card = make("div", "compare-card " + side);
+        addText(card, "h2", "", data.label || "");
+        if (data.body) addText(card, "p", "", data.body);
+        if (data.items?.length) {
+          const ul = make("ul");
+          data.items.forEach(t => addText(ul, "li", "", t));
+          card.appendChild(ul);
+        }
+        grid.appendChild(card);
+      });
+      content.appendChild(grid);
+      if (slide.takeaway) addText(content, "div", "takeaway", slide.takeaway);
+    } else if (slide.type === "process") {
+      addText(content, "h1", "", slide.title);
+      const list = make("div", "process-list");
+      (slide.items || []).slice(0,5).forEach((t, i) => {
+        const row = make("div", "process-item");
+        row.appendChild(make("div", "process-number", String(i + 1)));
+        row.appendChild(make("div", "process-text", t));
+        list.appendChild(row);
+      });
+      content.appendChild(list);
+      if (slide.takeaway) addText(content, "div", "callout", slide.takeaway);
+    } else if (slide.type === "quote") {
+      addText(content, "div", "quote-mark", "“");
+      addText(content, "div", "quote-text", slide.quote || slide.title);
+      if (slide.attribution) addText(content, "div", "quote-attribution", slide.attribution);
+      if (slide.body) addText(content, "div", "body-copy", slide.body);
+    } else if (slide.type === "summary") {
+      addText(content, "h1", "", slide.title);
+      if (slide.takeaway) addText(content, "div", "summary-takeaway", slide.takeaway);
+      if (slide.items?.length) addList(content, slide.items, "summary-list");
+      if (slide.closing_question) addText(content, "div", "closing-question", slide.closing_question);
+    } else {
+      addText(content, "h1", "", slide.title || "未命名页面");
+      if (slide.body) addText(content, "div", "body-copy", slide.body);
+    }
+    frame.appendChild(content);
+    const footer = make("footer", "footer");
+    footer.appendChild(make("span", "", slide.footer || "从真实问题出发 · 把复杂事情想清楚"));
+    footer.appendChild(make("span", "", slide.topic_label || "THOUGHT NOTES"));
+    frame.appendChild(footer);
+    root.appendChild(frame);
+    stage.appendChild(root);
+    return true;
+  };
+})();
+</script>
+</body>
+</html>

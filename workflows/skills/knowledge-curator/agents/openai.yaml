@@ -1,0 +1,6 @@
+interface:
+  display_name: "Knowledge Curator"
+  short_description: "Connect prior discussions and maintain append-only Knowledge Context snapshots."
+  default_prompt: "Retrieve related knowledge and synthesize a source-linked Knowledge Context."
+policy:
+  allow_implicit_invocation: false

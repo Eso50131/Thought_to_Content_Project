@@ -1,0 +1,6 @@
+interface:
+  display_name: "Conversation Analyst"
+  short_description: "Create traceable Thinking Dossiers from archived conversations."
+  default_prompt: "Analyze this archived conversation and create a source-grounded Thinking Dossier."
+policy:
+  allow_implicit_invocation: false

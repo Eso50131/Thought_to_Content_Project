@@ -1,0 +1,31 @@
+{
+  "name": "editorial-warm",
+  "description": "暖白底色、墨色文字、陶土强调色、低饱和青绿辅助色的编辑式视觉主题。",
+  "colors": {
+    "paper": "#f4f1e9",
+    "ink": "#222522",
+    "muted": "#666b65",
+    "accent": "#bd573b",
+    "accent_soft": "#ead7cb",
+    "teal": "#527a78",
+    "line": "#d8d2c8",
+    "white": "#fffdf8"
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1440,
+    "ratio": "3:4"
+  },
+  "font_sizes": {
+    "cover_title": 96,
+    "title": 84,
+    "body": 44,
+    "secondary": 36,
+    "footnote": 30
+  },
+  "spacing": {
+    "outer_margin": 84,
+    "top_padding": 76,
+    "bottom_padding": 70
+  }
+}

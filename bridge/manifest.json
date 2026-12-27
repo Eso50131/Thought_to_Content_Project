@@ -1,0 +1,9 @@
+{
+  "id": "thought-hub-bridge",
+  "name": "Thought Hub Bridge",
+  "version": "1.0.3",
+  "minAppVersion": "1.5.0",
+  "description": "Local business-semantic bridge between Obsidian, browser capture and Codex MCP.",
+  "author": "Thought-to-Content Project",
+  "isDesktopOnly": true
+}

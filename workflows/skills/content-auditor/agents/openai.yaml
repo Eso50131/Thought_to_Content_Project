@@ -1,0 +1,6 @@
+interface:
+  display_name: "Content Auditor"
+  short_description: "Audit claims, voice, mobile visuals and rights"
+  default_prompt: "Run Content Auditor for the current Thought-to-Content task."
+policy:
+  allow_implicit_invocation: false

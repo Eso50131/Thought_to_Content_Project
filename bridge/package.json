@@ -1,0 +1,16 @@
+{
+  "name": "thought-hub-bridge",
+  "version": "1.0.3",
+  "private": true,
+  "description": "Obsidian API Extension v3 business bridge for PersonalKnowledgeHub",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json && node scripts/package-plugin.cjs",
+    "test": "npm run build && node tests/run.cjs",
+    "verify": "npm run typecheck && npm test",
+    "build:ts": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

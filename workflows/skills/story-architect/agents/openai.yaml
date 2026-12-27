@@ -1,0 +1,6 @@
+interface:
+  display_name: "Story Architect"
+  short_description: "Design narrative and carousel flow"
+  default_prompt: "Run Story Architect for the current Thought-to-Content task."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thought Capture 设置</title><link rel="stylesheet" href="options.css"></head>
+<body>
+  <main class="wrap">
+    <header><div class="mark">✦</div><div><h1>Thought Capture</h1><p>本地连接与隐私设置</p></div></header>
+    <section class="card">
+      <h2>Thought Hub Bridge 连接</h2>
+      <label for="baseUrl">本地 Bridge 地址</label>
+      <input id="baseUrl" type="url" value="https://127.0.0.1:27124">
+      <small>默认使用 P0 环境的 HTTPS 地址。仅允许 localhost / 127.0.0.1。</small>
+      <label for="token">Capture Token</label>
+      <input id="token" type="password" autocomplete="off" placeholder="粘贴 Obsidian Thought Hub Bridge 生成的 Token">
+      <small id="tokenStatus">Token 保存在扩展本地存储中，不写入网页 Cookie 或 DOM。</small>
+      <div class="actions"><button id="save" class="primary">保存配置</button><button id="test" class="secondary">测试连接与 Token</button></div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+    <section class="card">
+      <h2>扩展来源白名单</h2>
+      <p>将下面的 Origin 复制到 Obsidian → 设置 → Thought Hub Bridge → Allowed browser extension Origins。若列表中已有其他来源，请保留原值并追加这一行。</p>
+      <div class="origin"><code id="origin">读取中…</code><button id="copyOrigin" class="secondary">复制 Origin</button></div>
+      <p class="warning">如果 Bridge 返回 ORIGIN_NOT_ALLOWED（403），请检查上述白名单。扩展后台会以此 Origin 调用本地 REST API。</p>
+    </section>
+    <section class="card">
+      <h2>采集范围与数据保存</h2>
+      <ul>
+        <li>当前版本只启用 ChatGPT 网页适配器（chatgpt.com / chat.openai.com）。</li>
+        <li>标记和批注在创建时立即写入扩展 IndexedDB；没有点击结束讨论也不会丢失。</li>
+        <li>完整会话只在点击「结束讨论并归档」后提交至 Obsidian。</li>
+        <li>同一会话固定使用同一个 Conversation ID 和 capture_key；内容变化时由 Bridge 创建新 Revision。</li>
+        <li>网络失败时，待同步任务保存在本地 Outbox，恢复后自动重试。</li>
+        <li>当前版本保存可见图片/文件的引用和元数据，不会绕过平台鉴权抓取隐藏资源。</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>快捷键</h2>
+      <p><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Y</kbd>：结束讨论并归档</p>
+      <p><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>：提示打开标记工具</p>
+      <small>可在 Edge 的 edge://extensions/shortcuts 页面修改。</small>
+    </section>
+    <footer>Thought Capture v0.1.2 · Local-first · No cloud account</footer>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

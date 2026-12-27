@@ -1,0 +1,58 @@
+{
+  "id": "thought-to-content-workflows",
+  "name": "Thought to Content Workflows",
+  "version": "1.0.1",
+  "target": "Codex Desktop / local Skills",
+  "platform_initial": "xiaohongshu_image_carousel",
+  "baseline": {
+    "thought_hub_bridge": "1.0.3",
+    "thought_capture_edge": "0.1.5",
+    "thought_hub_knowledge_workflow": "1.1.0"
+  },
+  "rendering": {
+    "canvas": "1080x1440",
+    "aspect_ratio": "3:4",
+    "mobile_preview_widths": [
+      360,
+      390
+    ],
+    "engine": "Python Playwright + Chromium",
+    "svg_diagrams": [
+      "flow"
+    ]
+  },
+  "publishing": {
+    "mode": "manual",
+    "auto_publish": false
+  },
+  "artifacts": [
+    "content_plan",
+    "content_draft",
+    "visual_asset",
+    "content_package",
+    "audit_report",
+    "publishing_record"
+  ],
+  "wiki_tools": [
+    "vault_list",
+    "vault_read",
+    "vault_write"
+  ],
+  "groups": {
+    "knowledge": [
+      "thought-hub-workflow",
+      "conversation-analyst",
+      "knowledge-curator",
+      "thinking-dossier-auditor",
+      "knowledge-wiki-builder"
+    ],
+    "content": [
+      "thought-to-content-workflow",
+      "content-strategist",
+      "story-architect",
+      "social-copy-editor",
+      "visual-producer",
+      "content-auditor"
+    ]
+  }
+}

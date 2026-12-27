@@ -1,0 +1,57 @@
+/* Thought Capture persistent annotation colors. CSS Custom Highlight paints text ranges without wrapping or rewriting ChatGPT DOM nodes. */
+::highlight(thought-capture-must-keep) {
+  background-color: rgba(255, 204, 64, 0.48);
+  color: inherit;
+  text-decoration: underline 2px solid rgba(190, 132, 0, 0.95);
+  text-underline-offset: 2px;
+}
+::highlight(thought-capture-agree) {
+  background-color: rgba(68, 190, 122, 0.30);
+  color: inherit;
+  text-decoration: underline 1.5px solid rgba(24, 145, 83, 0.9);
+  text-underline-offset: 2px;
+}
+::highlight(thought-capture-disagree) {
+  background-color: rgba(239, 91, 91, 0.28);
+  color: inherit;
+  text-decoration: underline 2px wavy rgba(202, 48, 48, 0.95);
+  text-underline-offset: 2px;
+}
+::highlight(thought-capture-follow-up) {
+  background-color: rgba(73, 151, 245, 0.30);
+  color: inherit;
+  text-decoration: underline 2px solid rgba(35, 105, 205, 0.95);
+  text-underline-offset: 2px;
+}
+::highlight(thought-capture-note) {
+  background-color: rgba(165, 119, 235, 0.30);
+  color: inherit;
+  text-decoration: underline 1.5px dotted rgba(124, 76, 199, 0.95);
+  text-underline-offset: 2px;
+}
+::highlight(thought-capture-exclude) {
+  background-color: rgba(139, 148, 158, 0.23);
+  color: inherit;
+  text-decoration: line-through 1.5px solid rgba(105, 112, 120, 0.9);
+}
+::highlight(thought-capture-tag) {
+  background-color: rgba(245, 157, 72, 0.30);
+  color: inherit;
+  text-decoration: underline 1.5px dashed rgba(196, 105, 27, 0.95);
+  text-underline-offset: 2px;
+}
+
+/* Overlap state: a higher-priority highlight is painted over intersecting
+   annotation ranges, making shared text visibly deeper without changing source DOM. */
+::highlight(thought-capture-overlap-2) {
+  background-color: rgba(76, 57, 126, 0.58);
+  color: inherit;
+  text-decoration: underline 2px double rgba(64, 43, 118, 0.98);
+  text-underline-offset: 2px;
+}
+::highlight(thought-capture-overlap-3plus) {
+  background-color: rgba(52, 38, 96, 0.72);
+  color: inherit;
+  text-decoration: underline 2px double rgba(37, 24, 82, 1);
+  text-underline-offset: 2px;
+}

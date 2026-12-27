@@ -1,0 +1,6 @@
+interface:
+  display_name: "Knowledge Wiki Builder"
+  short_description: "Materialize Obsidian Wiki links and graph nodes"
+  default_prompt: "Build or refresh the approved Obsidian topic Wiki and verify native Graph View links."
+policy:
+  allow_implicit_invocation: false

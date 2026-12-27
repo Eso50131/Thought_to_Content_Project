@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thought Capture</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header><div class="brand"><span class="logo">✦</span><div><strong>Thought Capture</strong><small>AI 对话采集</small></div></div><button id="settings" class="icon" title="设置">⚙</button></header>
+    <section class="card">
+      <div class="row"><span>当前页面</span><span id="platform" class="pill muted">检测中</span></div>
+      <h1 id="title">正在识别会话…</h1>
+      <p id="conversationId" class="mono">—</p>
+      <div class="stats"><div><b id="annotationCount">0</b><small>本地标记</small></div><div><b id="pendingCount">0</b><small>待处理任务</small></div><div><b id="revision">—</b><small>最新归档版本</small></div></div>
+      <button id="archive" class="primary" disabled>结束讨论并归档</button>
+      <p id="archiveHint" class="hint">标记会立即保存在浏览器本地；归档后同步到 Obsidian。</p>
+    </section>
+    <section class="card compact">
+      <div class="row"><strong>页面诊断</strong><button id="diagnose" class="text-button">刷新诊断</button></div>
+      <p id="diagnosticText" class="hint">正在检查页面脚本与消息节点…</p>
+      <button id="testUi" class="secondary">测试页面浮窗</button>
+    </section>
+    <section class="card compact">
+      <div class="row"><strong>Bridge 连接</strong><span id="bridgeStatus" class="pill muted">未检测</span></div>
+      <p id="bridgeMessage" class="hint">连接本机 Obsidian Thought Hub Bridge。</p>
+      <button id="testBridge" class="secondary">测试连接</button>
+    </section>
+    <section class="card compact">
+      <div class="row"><strong>最近标记</strong><button id="refresh" class="text-button">刷新</button></div>
+      <div id="annotations" class="annotations"><p class="hint">当前会话还没有标记。</p></div>
+    </section>
+    <footer><button id="retry" class="text-button">重试待同步任务</button><span id="version"></span></footer>
+    <div id="message" class="message" role="status"></div>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Thought-to-Content Deck",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "task_id",
+    "title",
+    "slides"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^task_[A-Za-z0-9_-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "brand": {
+      "type": "string"
+    },
+    "theme": {
+      "type": "string"
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "alt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "cover",
+              "scene",
+              "concept",
+              "compare",
+              "process",
+              "quote",
+              "summary"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "eyebrow": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "callout": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "detail"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "relation_label": {
+            "type": "string"
+          },
+          "left": {
+            "type": "object"
+          },
+          "right": {
+            "type": "object"
+          },
+          "takeaway": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "closing_question": {
+            "type": "string"
+          },
+          "footer": {
+            "type": "string"
+          },
+          "topic_label": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "string",
+            "minLength": 4
+          },
+          "diagram": {
+            "type": "object",
+            "required": [
+              "kind",
+              "nodes"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "flow"
+                ]
+              },
+              "direction": {
+                "enum": [
+                  "horizontal"
+                ]
+              },
+              "nodes": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "detail"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "connector": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

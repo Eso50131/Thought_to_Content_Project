@@ -1,0 +1,15 @@
+{
+  "name": "thought-capture-edge",
+  "version": "0.1.5",
+  "private": true,
+  "type": "module",
+  "description": "Edge Manifest V3 extension with editable, retractable and overlap-aware persistent annotation highlights.",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/bridge-client.test.js tests/annotation-lifecycle.test.js",
+    "test:browser": "python3 tests/browser_smoke.py",
+    "test:interaction": "python3 tests/interaction_smoke.py",
+    "verify": "npm run check && npm test && npm run test:browser && npm run test:interaction && npm run test:overlay",
+    "test:overlay": "python3 tests/annotation_overlay_smoke.py"
+  }
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Thinking Dossier Auditor"
+  short_description: "Independently verify provenance, evidence, coverage and fidelity."
+  default_prompt: "Audit this Artifact against its original conversations and annotations."
+policy:
+  allow_implicit_invocation: false
